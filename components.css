@@ -1,0 +1,484 @@
+﻿﻿/* styles/components.css */
+@layer components {
+
+  /* ======================================== */
+  /*          1. LAYOUT & SHELL               */
+  /* ======================================== */
+  .app-shell {
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: var(--font-size-sm); /* 14-16px */
+  }
+
+  .container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-24);
+  }
+
+  /* ======================================== */
+/*          2. HEADER (REVISED)             */
+/* ======================================== */
+.header-wrapper {
+  margin-bottom: var(--space-24);
+}
+.main-header {
+  background: transparent; /* simpler */
+  border: none;
+  box-shadow: none;
+  padding: 0; /* Reduced padding */
+  text-align: right; /* Align to the right */
+}
+.main-header h1 {
+  color: var(--text);
+  font-size: var(--font-size-xl); /* Slightly larger font */
+  font-weight: 700;
+  display: inline-flex; /* To align icon and text */
+  align-items: center;
+  gap: var(--space-12);
+}
+.header-icon {
+  color: var(--accent);
+  width: 28px; /* Control size */
+  height: 28px;
+}
+
+  /* ======================================== */
+/*    3. CONTROL PANELS (REVISED RIBBONS)   */
+/* ======================================== */
+.ribbon-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: none; /* Removed shadow for a flatter look */
+  padding: var(--space-12) var(--space-16);
+  margin-bottom: var(--space-24);
+  display: flex;
+  align-items: center; /* Vertically center title and controls */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: var(--space-16);
+}
+
+.ribbon-title {
+  color: var(--text); /* Changed from muted to normal */
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  padding: 0;
+  flex-shrink: 0; /* Prevent title from shrinking */
+}
+.ribbon-title svg {
+  color: var(--accent); /* Use accent color for icons */
+  width: 20px;
+  height: 20px;
+}
+
+.ribbon-controls {
+  flex-grow: 1; /* Take remaining space */
+  justify-content: flex-start; /* Align controls to the start */
+  gap: var(--space-12);
+}
+
+/* Remove gradient backgrounds from old IDs */
+.data-management-ribbon,
+.navigation-ribbon {
+  background: var(--surface) !important; /* Override inline styles if any */
+}
+
+/* No special styling for navigation panel, it will now just hold the tabs */
+.navigation-ribbon {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+  /* ======================================== */
+  /*          4. BUTTONS                      */
+  /* ======================================== */
+  /* This is a base class we will add to all buttons */
+  .c-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--duration-quick) var(--easing-standard);
+    user-select: none;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .c-btn svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .c-btn:focus-visible {
+    outline-offset: 2px;
+  }
+  /* Primary Variant */
+  .c-btn--primary {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+    border-color: var(--accent);
+  }
+  .c-btn--primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  /* Secondary Variant */
+  .c-btn--secondary {
+    background-color: var(--surface-muted);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .c-btn--secondary:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--text-muted);
+  }
+  /* Danger Variant */
+  .c-btn--danger {
+    background-color: var(--danger);
+    color: white;
+  }
+  .c-btn--danger:hover {
+    background-color: hsl(var(--danger-500) / 0.85);
+  }
+  /* Ghost Variant */
+  .c-btn--ghost {
+    background-color: transparent;
+    color: var(--text-muted);
+  }
+  .c-btn--ghost:hover {
+    background-color: var(--surface-muted);
+    color: var(--text);
+  }
+
+  /* Applying base classes to existing elements */
+   /* Applying base classes to existing elements */
+  #importDataBtn, #exportDataBtn, #limitsFileInput + label, #clearDataBtn {
+    composes: c-btn;
+    composes: c-btn--ghost; /* Use ghost for a lighter look in the panel */
+  }
+  #clearDataBtn {
+    color: var(--danger); /* Specific color for danger ghost button */
+  }
+  #clearDataBtn:hover {
+    background-color: hsl(var(--danger-500) / 0.1);
+  }
+
+  /* Other buttons remain secondary */
+  #salaryFileInput + label, #btnSingleAdHocPayment, #adhocFileInput + label,
+  #clearSalaryFilterBtn, #clearAdHocFilterBtn {
+    composes: c-btn;
+    composes: c-btn--secondary;
+  }
+  #clearDataBtn {
+    composes: c-btn--danger;
+  }
+  .modal-buttons .btn-save, #processMappingBtn, #finishConflictResolution, #saveAdHocBtn {
+    composes: c-btn;
+    composes: c-btn--primary;
+  }
+  .modal-buttons .btn-cancel, #cancelAdHocBtn {
+    composes: c-btn;
+    composes: c-btn--secondary;
+  }
+
+ /* ======================================== */
+/*          5. TABS (REVISED)               */
+/* ======================================== */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: var(--space-24); /* More space between tabs */
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-24); /* Space between tabs and content */
+}
+.tab-btn {
+  /* Resetting previous button composes */
+  all: unset;
+  box-sizing: border-box;
+
+  /* New base styles */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  padding: var(--space-12) var(--space-4); /* Vertical padding, minimal horizontal */
+  cursor: pointer;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px; /* Overlap the main border */
+  transition: color var(--duration-normal) ease,
+              border-color var(--duration-normal) ease;
+}
+
+.tab-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  transition: color var(--duration-normal) ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+  /* ======================================== */
+  /*          6. TAB CONTENT & PANELS         */
+  /* ======================================== */
+  .tab {
+    display: none;
+    padding: var(--space-24) 0 0 0; /* Padding is now on inner containers */
+    border: none; background: transparent; box-shadow: none;
+  }
+
+  .filter-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-16);
+    margin-bottom: var(--space-24);
+    gap: var(--space-16);
+  }
+  .filter-title-group h3 {
+    color: var(--text);
+    font-size: var(--font-size-lg);
+  }
+  .record-count {
+    background-color: hsl(var(--accent-50));
+    color: hsl(var(--accent-700));
+    font-weight: 600;
+  }
+
+  /* ======================================== */
+  /*          7. FORMS (Inputs, Selects)      */
+  /* ======================================== */
+  .filter-group label {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+  .filter-container input[type="text"],
+  .filter-container select,
+  .dropdown-check-btn {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-8) var(--space-12);
+    font-size: var(--font-size-sm);
+    color: var(--text);
+    transition: all var(--duration-quick) var(--easing-standard);
+  }
+  .filter-container input[type="text"]:focus,
+  .filter-container select:focus,
+  .dropdown-check-btn:focus-visible {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px hsl(var(--accent-500) / 0.15);
+    outline: none;
+  }
+  .dropdown-check-menu {
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+  .dropdown-item:hover {
+    background-color: var(--surface-muted);
+  }
+  .dropdown-item.selected {
+    background-color: hsl(var(--accent-50));
+  }
+
+  /* ======================================== */
+  /*          8. TABLES                       */
+  /* ======================================== */
+  .table-container {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    overflow: hidden; /* For border-radius */
+  }
+  .table-container > div { /* Wrapper for table */
+    max-height: 75vh;
+    overflow: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: center;
+  }
+  th, td {
+    padding: var(--space-12) var(--space-8);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  th {
+    background-color: var(--surface-muted);
+    font-weight: 600;
+    color: var(--text);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  tbody tr {
+    transition: background-color var(--duration-quick) ease-in-out;
+  }
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+  tbody tr:hover {
+    background-color: hsl(var(--accent-50));
+  }
+  /* Sticky column styles */
+  .sticky-col-1, .sticky-col-2, .sticky-col-3,
+  .sticky-col-4, .sticky-col-5, .sticky-col-6 {
+    position: sticky;
+    z-index: 1;
+    background-color: inherit; /* Inherits from tr or th */
+  }
+  th.sticky-col-1, th.sticky-col-2, th.sticky-col-3,
+  th.sticky-col-4, th.sticky-col-5, th.sticky-col-6 {
+    z-index: 3;
+  }
+  .sticky-col-5 {
+    border-inline-end: 2px solid var(--border-focus);
+  }
+  .amount {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: hsl(var(--success-500));
+    direction: ltr;
+  }
+
+  /* ======================================== */
+  /*          9. CHARTS & KPI CARDS           */
+  /* ======================================== */
+  .kpi-grid, .chart-grid {
+    gap: var(--space-24);
+  }
+  .kpi-card, .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-24);
+  }
+  .kpi-card {
+    border-inline-start: 4px solid var(--accent);
+  }
+  .kpi-card p {
+    color: var(--text-muted);
+  }
+  .kpi-card h3 {
+    color: var(--text);
+    font-size: var(--font-size-xxl);
+  }
+}
+/* ========== DOSSIER MODAL ENHANCEMENTS ========== */
+
+/* استایل دکمه اکسل و فاصله‌گذاری */
+#exportDossierBtn {
+    margin-left: 10px; /* فاصله از دکمه پرینت */
+}
+
+/* ساختار جدید برای جداول داخل پروفایل */
+.dossier-history-container .table-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* فاصله بین دو جدول */
+}
+
+.dossier-table-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--heading-color, #1e293b);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    padding-bottom: 8px;
+}
+
+.table-wrapper-scrollable {
+    max-height: 400px;
+    overflow: auto;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+}
+
+/* استایل جدول‌های داخل پروفایل */
+.dossier-table-section table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.dossier-table-section th,
+.dossier-table-section td {
+    padding: 8px 6px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.dossier-table-section th {
+    background-color: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.dossier-table-section tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.dossier-table-section .empty-state {
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+    font-style: italic;
+}
+@layer components {
+    /* ... سایر استایل‌ها ... */
+
+    /* Print-specific utilities */
+    @media print {
+        .print-hidden {
+            display: none !important;
+        }
+
+        .print-visible {
+            display: block !important;
+        }
+
+        .page-break-before {
+            page-break-before: always;
+        }
+
+        .page-break-after {
+            page-break-after: always;
+        }
+
+        .no-page-break {
+            page-break-inside: avoid;
+        }
+    }
+}
+/* in styles/components.css */
+
+/* in styles/components.css */
+/* in styles/components.css */

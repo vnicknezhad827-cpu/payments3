@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>شروع به کار - بانک اطلاعات حقوق</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <style>
+        :root {
+            --primary-color: #6a7de4;
+            --primary-color-light: rgba(106, 125, 228, 0.1);
+            --bg-color: #f0f2f5;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            direction: rtl;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--bg-color);
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        body.loaded {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* ✅ Center aligns all content vertically */
+            text-align: center;
+            background-color: white;
+            padding: 50px 70px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            width: auto;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            margin-bottom: 40px;
+        }
+
+        .options {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .option-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* ✅ Center aligns icon and text inside card */
+            justify-content: center;
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 250px;
+            background-color: #f8fafc;
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 15px 30px rgba(106, 125, 228, 0.15);
+        }
+
+        .option-card svg {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: transform 0.25s ease;
+        }
+        
+        .option-card:hover svg {
+            transform: scale(1.1);
+        }
+
+        .option-card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 0 0 10px 0;
+        }
+
+        .option-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>خوش آمدید</h1>
+        <p class="subtitle">یک گزینه را برای ادامه انتخاب کنید</p>
+        <div class="options">
+            <label for="dataFile" class="option-card">
+                <svg xmlns="http://www.w.3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="48" height="48">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m.75 12l3 3m0 0l3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+                <h2>بارگذاری پروژه موجود</h2>
+                <p>ادامه کار با یک فایل داده JSON که قبلاً ذخیره کرده‌اید.</p>
+            </label>
+            <div id="newProjectCard" class="option-card">
+                <svg xmlns="http://www.w.3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="48" height="48">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+                <h2>شروع پروژه جدید</h2>
+                <p>ایجاد پایگاه داده جدید با بارگذاری اولین فایل اکسل حقوق.</p>
+            </div>
+        </div>
+        <input type="file" id="dataFile" accept=".json">
+    </div>
+
+    <script>
+        window.addEventListener('load', () => { document.body.classList.add('loaded'); });
+
+        (function() {
+            const isAuthenticated = sessionStorage.getItem('isAuthenticated');
+            if (!isAuthenticated || isAuthenticated !== 'true') {
+                window.location.href = 'login.html';
+            }
+        })();
+
+        function redirectWithAnimation(url) {
+            document.body.style.transform = 'translateX(-50px)';
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = url;
+            }, 500);
+        }
+
+        document.getElementById('dataFile').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data && data.payrollData) {
+                        sessionStorage.setItem('payrollAppSessionData', JSON.stringify(data));
+                        redirectWithAnimation('./app/index.html');
+                    } else {
+                        alert('خطا: فایل انتخاب شده یک فایل داده معتبر نیست.');
+                    }
+                } catch (error) {
+                    alert('خطا در خواندن فایل: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        document.getElementById('newProjectCard').addEventListener('click', function() {
+            const emptyData = {
+                payrollData: [], adHocData: [], payrollLimits: {},
+                companyList: [], paymentTypes: ["حق حضور", "پاداش عملکرد", "پاداش هیئت مدیره", "حق جلسه", "سایر"], mappingProfiles: {}
+            };
+            sessionStorage.setItem('payrollAppSessionData', JSON.stringify(emptyData));
+            sessionStorage.setItem('startNewProject', 'true');
+            redirectWithAnimation('./app/index.html');
+        });
+    </script>
+</body>
+</html>

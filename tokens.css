@@ -1,0 +1,92 @@
+﻿﻿/* styles/tokens.css */
+/* ======================================== */
+/*          DESIGN TOKENS (RAW VALUES)      */
+/* ======================================== */
+
+@layer tokens {
+  :root {
+    /* 🎨 Colors (HSL Palette - Cool Gray & Indigo Accent) */
+    /* Neutral Palette (Cool Gray) */
+    --gray-50: 210 20% 98%;
+    --gray-100: 210 20% 96%;
+    --gray-200: 210 18% 90%;
+    --gray-300: 210 16% 82%;
+    --gray-400: 210 14% 70%;
+    --gray-500: 210 12% 55%;
+    --gray-600: 210 15% 40%;
+    --gray-700: 210 20% 30%;
+    --gray-800: 210 25% 20%;
+    --gray-900: 210 30% 10%;
+
+    /* Accent Palette (Indigo) */
+    --accent-50: 225 90% 95%;
+    --accent-100: 225 90% 90%;
+    --accent-200: 225 90% 80%;
+    --accent-300: 225 90% 70%;
+    --accent-400: 225 90% 60%;
+    --accent-500: 225 85% 55%; /* Main Accent */
+    --accent-600: 225 75% 50%;
+    --accent-700: 225 70% 45%;
+    --accent-800: 225 65% 40%;
+    --accent-900: 225 60% 35%;
+
+    /* Semantic Palettes */
+    --success-500: 145 75% 40%;
+    --warning-500: 40 90% 50%;
+    --danger-500: 0 80% 55%;
+
+    /* ✒️ Typography */
+    --font-sans: 'Vazirmatn', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+    /* Fluid Font Sizes (using clamp) */
+    --font-size-xs: clamp(0.75rem, 0.5vw + 0.65rem, 0.875rem);   /* 12-14px */
+    --font-size-sm: clamp(0.875rem, 0.5vw + 0.775rem, 1rem);      /* 14-16px */
+    --font-size-base: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);       /* 16-18px */
+    --font-size-lg: clamp(1.125rem, 1vw + 0.9rem, 1.5rem);        /* 18-24px */
+    --font-size-xl: clamp(1.5rem, 2vw + 1rem, 2.25rem);           /* 24-36px */
+    --font-size-xxl: clamp(2rem, 3vw + 1.25rem, 3.5rem);          /* 32-56px */
+
+    --line-height-normal: 1.6;
+    --line-height-tight: 1.3;
+
+    /* 📐 Spacing & Sizing (8pt Grid System -> 1rem = 16px) */
+    --space-2: 0.125rem; /* 2px */
+    --space-4: 0.25rem;  /* 4px */
+    --space-8: 0.5rem;   /* 8px */
+    --space-12: 0.75rem; /* 12px */
+    --space-16: 1rem;    /* 16px */
+    --space-24: 1.5rem;  /* 24px */
+    --space-32: 2rem;    /* 32px */
+    --space-48: 3rem;    /* 48px */
+    --space-64: 4rem;    /* 64px */
+
+    /* 🔲 Borders & Radii */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    --border-width-sm: 1px;
+    --border-width-md: 2px;
+
+    /* ✨ Shadows (Elevation Scale) */
+    --shadow-sm: 0 1px 2px hsl(var(--gray-900) / 0.05), 0 1px 3px hsl(var(--gray-900) / 0.1);
+    --shadow-md: 0 4px 6px -1px hsl(var(--gray-900) / 0.1), 0 2px 4px -2px hsl(var(--gray-900) / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(var(--gray-900) / 0.1), 0 4px 6px -4px hsl(var(--gray-900) / 0.1);
+    --shadow-inner: inset 0 2px 4px 0 hsl(var(--gray-900) / 0.05);
+
+    /* 🎬 Motion & Transitions */
+    --duration-quick: 150ms;
+    --duration-normal: 250ms;
+    --easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* 📚 Z-Index Layers */
+    --z-index-base: 1;
+    --z-index-dropdown: 1000;
+    --z-index-sticky: 1100;
+    --z-index-modal-backdrop: 1200;
+    --z-index-modal: 1300;
+    --z-index-toast: 1400;
+  }
+}

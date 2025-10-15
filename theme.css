@@ -1,0 +1,136 @@
+﻿﻿/* styles/theme.css */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+/* Define layer order */
+@layer tokens, base, components, utilities;
+
+/* ======================================== */
+/*          THEMING & SEMANTIC MAP          */
+/* ======================================== */
+@layer base {
+  /* ☀️ Light Theme (Default) */
+  :root, [data-theme="light"] {
+    --bg: hsl(var(--gray-50));
+    --surface: hsl(var(--gray-0, 100%)); /* Pure white or off-white */
+    --surface-muted: hsl(var(--gray-100));
+    --surface-hover: hsl(var(--gray-200));
+
+    --text: hsl(var(--gray-800));
+    --text-muted: hsl(var(--gray-500));
+    --text-on-accent: hsl(var(--gray-0, 100%));
+
+    --border: hsl(var(--gray-300));
+    --border-focus: hsl(var(--accent-500));
+
+    --accent: hsl(var(--accent-500));
+    --accent-hover: hsl(var(--accent-600));
+    --accent-contrast: hsl(var(--gray-0, 100%));
+
+    --success: hsl(var(--success-500));
+    --warning: hsl(var(--warning-500));
+    --danger: hsl(var(--danger-500));
+
+    color-scheme: light;
+  }
+
+  /* 🌙 Dark Theme */
+  [data-theme="dark"] {
+    --bg: hsl(var(--gray-900));
+    --surface: hsl(var(--gray-800));
+    --surface-muted: hsl(var(--gray-700));
+    --surface-hover: hsl(var(--gray-600));
+
+    --text: hsl(var(--gray-100));
+    --text-muted: hsl(var(--gray-400));
+    --text-on-accent: hsl(var(--gray-900));
+
+    --border: hsl(var(--gray-700));
+    --border-focus: hsl(var(--accent-400));
+
+    --accent: hsl(var(--accent-400));
+    --accent-hover: hsl(var(--accent-300));
+    --accent-contrast: hsl(var(--gray-900));
+
+    color-scheme: dark;
+  }
+
+  /* 👁️ High Contrast Theme (OS-level preference) */
+  @media (prefers-contrast: more) {
+    :root, [data-theme="light"] {
+        --text: hsl(0 0% 0%);
+        --bg: hsl(0 0% 100%);
+        --border: hsl(0 0% 0%);
+    }
+    [data-theme="dark"] {
+        --text: hsl(0 0% 100%);
+        --bg: hsl(0 0% 0%);
+        --border: hsl(0 0% 100%);
+    }
+  }
+
+/* ======================================== */
+/*              BASE & RESET STYLES         */
+/* ======================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  /* Respect user's motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Clear and consistent focus state */
+  :focus-visible {
+    outline: var(--border-width-md) solid var(--border-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+/* ======================================================= */
+/*          FINAL UNIFIED FOCUS STYLE (Minimal & Clean)    */
+/* ======================================================= */
+@layer components {
+    /*
+     * استراتژی نهایی:
+     * 1. حذف کامل و قدرتمند تمام افکت‌های box-shadow و outline پیش‌فرض در حالت focus.
+     * 2. استفاده از `outline` ساده و مدرن فقط برای `:focus-visible` (حالت فوکوس با کیبورد).
+     * این کار افکت "رشد" را از بین می‌برد و برای کلیک‌های موس هیچ حلقه‌ای نمایش نمی‌دهد.
+    */
+
+    /* مرحله ۱: حذف کامل و بی‌قید و شرط تمام افکت‌های فوکوس آزاردهنده */
+    *:focus,
+    *:focus-visible {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    /* 
+     * مرحله ۲: تعریف یک استایل فوکوس بسیار ساده و تمیز، فقط برای کاربران کیبورد
+     * این استایل یک خط نازک و ثابت است که "رشد" نمی‌کند.
+     */
+    *:focus-visible {
+        outline: 2px solid var(--border-focus) !important; /* یک خط نازک و ثابت به رنگ اصلی تم */
+        outline-offset: 1px; /* یک فاصله بسیار کوچک برای زیبایی */
+    }
+}
